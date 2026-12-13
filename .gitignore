@@ -1,0 +1,4 @@
+work/
+photos/*
+!photos/.gitkeep
+.DS_Store

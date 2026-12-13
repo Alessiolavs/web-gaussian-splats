@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaussian splats on the web — demo</title>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+  "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+} }
+</script>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;min-height:100vh;background:#141414;color:#999;font:400 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:5vw;padding:6vh 5vw}
+ .frame{position:relative;aspect-ratio:594/960;max-height:86vh;background:#1c1c1c}
+ project-splat{display:block;position:absolute;inset:0}
+ project-splat canvas{display:block;width:100%;height:100%}
+ .hint{position:absolute;inset:0;display:grid;place-items:center;padding:2em;text-align:center;color:#666}
+ project-splat[ready]+.hint{display:none}
+ h1{margin:0 0 1em;font-size:28px;font-weight:500;letter-spacing:-.03em;color:#e6e6e6}
+ label{display:block;margin-top:1.5em;color:#e6e6e6;cursor:pointer}
+ code{color:#e6e6e6}
+ @media(max-width:800px){body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <project-splat src="scenes/example.sog" mobile-src="scenes/example-mobile.sog"></project-splat>
+  <p class="hint"><span>Put a scene in <code>demo/scenes/example.sog</code> or choose a .sog / .ply file.</span></p>
+</div>
+<div>
+  <h1>Gaussian splats on the web</h1>
+  <p>Move the mouse over the page for the parallax. Hover the scene: the wide lens turns into a tele lens while the camera moves back, so the subject keeps its size and the background compresses.</p>
+  <label>Open a .sog or .ply file… <input type="file" accept=".sog,.ply,.spz,.splat" hidden id="file"></label>
+</div>
+<script type="module" src="../src/project-splat.js"></script>
+<script>
+  document.getElementById('file').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const old = document.querySelector('project-splat');
+    const el = document.createElement('project-splat');
+    el.setAttribute('src', URL.createObjectURL(f));
+    el.setAttribute('name', f.name);
+    old.replaceWith(el);
+  });
+</script>
+</body>
+</html>
