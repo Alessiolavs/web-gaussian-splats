@@ -1,5 +1,7 @@
 # Gaussian splats on the web
 
+![splat](preview/splat.gif)
+
 From your photos to a 3D scene on your website.
 
 1. **Photos → splat:** COLMAP finds where each photo was taken, then OpenSplat trains a Gaussian splat (`.ply`).
