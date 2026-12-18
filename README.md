@@ -53,6 +53,10 @@ Training takes from a few minutes to an hour depending on the computer. If you c
 
 This is the only one of my resources that uses libraries: [three.js](https://threejs.org) and [Spark](https://sparkjs.dev) are needed to render the splats.
 
+## Font
+
+The default font is **TeX Gyre Heros**, an open-source Helvetica clone, included in `demo/fonts/` with its licence (GUST Font License, free to use and embed on the web). No commercial font is used or shipped.
+
 ## Credit
 
 MIT licensed. If you use it, please credit the creator in your legal pages (Privacy or Impressum) with a direct link to **https://alessiolavigna.com**, for example:
